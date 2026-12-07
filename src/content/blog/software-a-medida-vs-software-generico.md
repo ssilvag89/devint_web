@@ -44,7 +44,7 @@ Ejemplos: un sistema de gestión de proyectos hecho para el flujo específico de
 
 Son soluciones construidas para resolver problemas comunes de muchas empresas. Se compran como licencia o suscripción mensual. No tienes el código fuente; lo que tienes es acceso a la plataforma.
 
-Ejemplos: Shopify para tiendas online, HubSpot para CRM y marketing, WordPress para sitios web, Notion para gestión de información, SAP Business One para ERP, QuickBooks para contabilidad.
+Ejemplos: Shopify para tiendas online, HubSpot para CRM y marketing, WordPress para sitios web, Notion para gestión de información, un ERP en la nube para gestión empresarial, QuickBooks para contabilidad.
 
 ## La comparación honesta
 
@@ -81,7 +81,7 @@ Ejemplo típico: una empresa con 5.000 transacciones mensuales en una plataforma
 
 ### 4. Necesitas integraciones profundas con sistemas existentes
 
-Si necesitas conectar con un sistema antiguo (legacy), con sistemas propietarios de tu industria o con SAP/Oracle de una forma no estándar, el desarrollo a medida te da el control que las plataformas no permiten.
+Si necesitas conectar con un sistema antiguo (legacy), con sistemas propietarios de tu industria o con un ERP corporativo de una forma no estándar, el desarrollo a medida te da el control que las plataformas no permiten.
 
 ### 5. Tienes requisitos de seguridad o cumplimiento normativo especiales
 

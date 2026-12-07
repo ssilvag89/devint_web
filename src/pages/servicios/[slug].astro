@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/common/Header.astro";
 import Footer from "../../components/common/Footer.astro";
 import ConsultoriaTecnologicaContent from "../../components/servicios/ConsultoriaTecnologicaContent.astro";
-import { getEntryBySlug } from "astro:content";
+import { getEntry } from "astro:content";
 import { formatDate } from "../../utils/format";
 
 const slug = Astro.params.slug ?? "";
@@ -11,10 +11,10 @@ const isConsultoriaLanding = slug === "consultoria-tecnologica";
 
 const service = isConsultoriaLanding
   ? null
-  : await getEntryBySlug("services", slug);
+  : await getEntry("services", slug);
 
 if (!isConsultoriaLanding && !service) {
-  throw Astro.redirect("/servicios", 302);
+  return Astro.redirect("/servicios", 302);
 }
 
 const data = service?.data;

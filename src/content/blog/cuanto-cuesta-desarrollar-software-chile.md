@@ -121,7 +121,7 @@ El "scope creep" es el enemigo del presupuesto. Cada vez que agregas una funcion
 Conectar tu aplicación con sistemas de terceros tiene un costo significativo. Cada integración puede sumar entre $2.000-$10.000 USD (~$1,9M-$9,6M CLP) según la complejidad:
 
 - **Chile**: Transbank, MercadoPago, APIs del SII, CMPC, sistemas de courier (Chilexpress, Starken)
-- **Internacional**: Stripe, PayPal, Salesforce, SAP, Oracle
+- **Internacional**: Stripe, PayPal, Salesforce y Oracle
 
 ### 3. Permisos y validaciones especiales
 

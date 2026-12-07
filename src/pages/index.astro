@@ -5,7 +5,6 @@ import Footer from "../components/common/Footer.astro";
 import Hero from "../components/sections/Hero.astro";
 import Development from "../components/sections/Development.astro";
 import Integrations from "../components/sections/Integrations.astro";
-import Consulting from "../components/sections/Consulting.astro";
 import CloudDesign from "../components/sections/CloudDesign.astro";
 import JsonLd from "../components/seo/JsonLd.astro";
 
@@ -68,12 +67,6 @@ const servicesSchema = {
       name: "Integraciones API",
       description: "Conectamos tus sistemas con APIs REST y SOAP",
     },
-    {
-      "@type": "Service",
-      position: 5,
-      name: "Consultoría SAP",
-      description: "Implementación y soporte de soluciones SAP",
-    },
   ],
 };
 
@@ -104,7 +97,6 @@ const websiteSchema = {
     <Hero />
     <Development />
     <Integrations />
-    <Consulting />
     <CloudDesign />
   </main>
 

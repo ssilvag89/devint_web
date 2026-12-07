@@ -9,10 +9,9 @@ icon: "/images/presentation_12190854.png"
 features:
   - "Diseño y desarrollo de APIs REST y GraphQL"
   - "Sincronización confiable entre sistemas on-premise y cloud"
-  - "Integración con plataformas SAP, Salesforce y Microsoft"
+  - "Integración con ERPs, CRMs y plataformas como Salesforce y Microsoft"
   - "Monitoreo proactivo y alertas"
 technologies:
-  - "SAP BTP"
   - "Azure Integration Services"
   - "AWS Step Functions"
   - "Postman"
@@ -22,7 +21,7 @@ pricing:
 publishDate: 2024-02-10
 seo:
   title: "Integraciones de Sistemas y Automatización Devint"
-  description: "Integra tus datos y automatiza procesos con especialistas Devint certificados en SAP y cloud."
+  description: "Integra tus datos y automatiza procesos con especialistas Devint en integraciones y cloud."
   keywords: "integraciones, automatización, API"
 ---
 
