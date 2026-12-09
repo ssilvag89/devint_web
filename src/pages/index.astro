@@ -9,6 +9,7 @@ import CloudDesign from "../components/sections/CloudDesign.astro";
 import HomeSpotlight from "../components/sections/HomeSpotlight.astro";
 import JsonLd from "../components/seo/JsonLd.astro";
 import { getCollection } from "astro:content";
+import { CONTACT_EMAIL } from "../config/site";
 
 const posts = (await getCollection("blog")).sort(
   (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
@@ -43,7 +44,7 @@ const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
-    email: "hola@devint.cl",
+    email: CONTACT_EMAIL,
     url: "https://devint.cl/contacto",
     availableLanguage: ["Spanish"],
   },

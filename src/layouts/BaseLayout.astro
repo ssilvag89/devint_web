@@ -33,10 +33,121 @@ const isDefaultOg = image === "/images/og-devint.jpg";
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth" style="background-color:#0f172a;color-scheme:dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0f172a" />
+    <style is:inline>
+      html {
+        background-color: #0f172a;
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        background-color: #0f172a;
+        color: #fff;
+      }
+      .boot-scan {
+        position: fixed;
+        inset: 0;
+        z-index: 70;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .boot-scan__panel {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 52%;
+        background-color: #0f172a;
+        background-image: linear-gradient(rgba(16, 185, 129, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+      .boot-scan__panel--top {
+        top: 0;
+        animation: boot-up 0.72s cubic-bezier(0.77, 0, 0.18, 1) 0.18s forwards;
+      }
+      .boot-scan__panel--bottom {
+        bottom: 0;
+        animation: boot-down 0.72s cubic-bezier(0.77, 0, 0.18, 1) 0.18s forwards;
+      }
+      .boot-scan__mark {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        transform: translate(-50%, -50%);
+        animation: boot-mark 0.9s ease forwards;
+      }
+      .boot-scan__word {
+        font-family: Inter, system-ui, sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.46em;
+        text-indent: 0.46em;
+        text-transform: uppercase;
+        color: #a7f3d0;
+      }
+      .boot-scan__beam {
+        width: min(68vw, 460px);
+        height: 2px;
+        border-radius: 999px;
+        transform-origin: center;
+        background: linear-gradient(90deg, transparent, #34d399, #22d3ee, transparent);
+        box-shadow: 0 0 22px rgba(45, 212, 191, 0.85);
+        animation: boot-beam 0.9s cubic-bezier(0.77, 0, 0.18, 1) forwards;
+      }
+      @keyframes boot-up {
+        to {
+          transform: translate3d(0, -110%, 0);
+        }
+      }
+      @keyframes boot-down {
+        to {
+          transform: translate3d(0, 110%, 0);
+        }
+      }
+      @keyframes boot-beam {
+        0% {
+          transform: scaleX(0);
+          opacity: 1;
+        }
+        32% {
+          transform: scaleX(1);
+          opacity: 1;
+        }
+        100% {
+          transform: scaleX(1.45);
+          opacity: 0;
+        }
+      }
+      @keyframes boot-mark {
+        0% {
+          opacity: 0;
+        }
+        16% {
+          opacity: 1;
+        }
+        62% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-scan {
+          display: none;
+        }
+      }
+    </style>
 
     <!-- SEO Meta Tags -->
     <title>{title}</title>
@@ -129,6 +240,15 @@ const isDefaultOg = image === "/images/og-devint.jpg";
         </noscript>
       )
     }
+    <div class="boot-scan" aria-hidden="true">
+      <div class="boot-scan__panel boot-scan__panel--top"></div>
+      <div class="boot-scan__panel boot-scan__panel--bottom"></div>
+      <div class="boot-scan__mark">
+        <span class="boot-scan__word">Devint</span>
+        <span class="boot-scan__beam"></span>
+      </div>
+    </div>
+
     <!-- Background Pattern -->
     <div class="fixed inset-0 opacity-5 pointer-events-none">
       <div
@@ -142,6 +262,16 @@ const isDefaultOg = image === "/images/og-devint.jpg";
 
     <!-- Scripts -->
     <script>
+      const bootScan = document.querySelector(".boot-scan");
+      if (bootScan) {
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion) {
+          bootScan.remove();
+        } else {
+          window.setTimeout(() => bootScan.remove(), 1100);
+        }
+      }
+
       // Smooth scrolling for anchor links
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener(

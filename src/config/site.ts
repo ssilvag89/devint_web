@@ -1,7 +1,7 @@
 export const SITE_URL = "https://devint.cl";
 
 /** Buzón público del sitio. Un solo lugar para header, pie, contacto y privacidad. */
-export const CONTACT_EMAIL = "hola@devint.cl";
+export const CONTACT_EMAIL = "contacto@devint.cl";
 
 /**
  * WhatsApp en dígitos internacionales, sin + ni espacios (ej. 56987654321).
