@@ -6,7 +6,18 @@ import Hero from "../components/sections/Hero.astro";
 import Development from "../components/sections/Development.astro";
 import Integrations from "../components/sections/Integrations.astro";
 import CloudDesign from "../components/sections/CloudDesign.astro";
+import HomeSpotlight from "../components/sections/HomeSpotlight.astro";
 import JsonLd from "../components/seo/JsonLd.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
+);
+const featuredPost = posts.find((post) => post.data.featured) ?? posts[0];
+const secondPost = posts.find((post) => post.id !== featuredPost?.id);
+const spotlightPosts = [featuredPost, secondPost].filter(
+  (post): post is NonNullable<typeof post> => post != null,
+);
 
 // Schema.org para empresa de desarrollo de software
 const organizationSchema = {
@@ -32,6 +43,7 @@ const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
+    email: "hola@devint.cl",
     url: "https://devint.cl/contacto",
     availableLanguage: ["Spanish"],
   },
@@ -75,11 +87,6 @@ const websiteSchema = {
   "@type": "WebSite",
   name: "Devint",
   url: "https://devint.cl",
-  potentialAction: {
-    "@type": "SearchAction",
-    target: "https://devint.cl/servicios?q={search_term_string}",
-    "query-input": "required name=search_term_string",
-  },
 };
 ---
 
@@ -95,6 +102,7 @@ const websiteSchema = {
 
   <main>
     <Hero />
+    <HomeSpotlight posts={spotlightPosts} />
     <Development />
     <Integrations />
     <CloudDesign />

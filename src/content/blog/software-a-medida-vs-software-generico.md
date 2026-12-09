@@ -10,7 +10,8 @@ tags:
   - "Decisión tecnológica"
   - "PYME"
 featured: false
-image: "/images/blog3.png"
+image: "/images/blog3.jpg"
+service: desarrollo-software
 publishDate: 2025-02-05
 readingTime: 9
 seo:

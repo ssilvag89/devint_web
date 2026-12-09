@@ -1,0 +1,75 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "../../utils/format";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+}
+
+const { posts } = Astro.props;
+---
+
+<section class="relative py-20">
+  <div class="container mx-auto px-6">
+    <div class="grid items-stretch gap-8 lg:grid-cols-2">
+      <article
+        class="flex flex-col justify-between rounded-3xl border border-emerald-500/40 bg-gradient-to-br from-emerald-500/10 to-cyan-500/5 p-8 md:p-10"
+      >
+        <div>
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-emerald-300">
+            Por dónde empezar
+          </p>
+          <h2 class="mb-4 text-3xl font-bold text-white md:text-4xl">
+            Consultoría tecnológica
+          </h2>
+          <p class="mb-6 max-w-xl text-lg leading-relaxed text-slate-300">
+            Si aún no está claro qué construir, un consultor ordena el problema, prioriza las mejoras y acompaña la implementación hasta que funciona en la operación.
+          </p>
+          <ul class="mb-8 space-y-2 text-sm text-slate-300">
+            <li>Automatización de procesos y tareas repetitivas</li>
+            <li>Integración de los sistemas que ya usas</li>
+            <li>Software a medida e inteligencia artificial con un objetivo concreto</li>
+          </ul>
+        </div>
+        <a
+          href="/servicios/consultoria-tecnologica"
+          class="inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 px-6 py-3 text-sm font-semibold text-white transition-all hover:from-emerald-600 hover:to-cyan-600"
+        >
+          Ver consultoría tecnológica
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </a>
+      </article>
+
+      <div class="flex flex-col gap-6">
+        <div class="flex items-end justify-between gap-4">
+          <h2 class="text-2xl font-bold text-white">Guías para decidir</h2>
+          <a href="/blog" class="text-sm font-semibold text-emerald-300 hover:text-emerald-200">
+            Ver el blog
+          </a>
+        </div>
+        {
+          posts.map((post) => {
+            const slug = post.id.replace(/\.md$/, "");
+            return (
+              <a
+                href={`/blog/${slug}`}
+                class="group flex flex-1 flex-col justify-center rounded-3xl border border-slate-700 bg-slate-800/50 p-6 transition-colors hover:border-emerald-500/50"
+              >
+                <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
+                  {post.data.category}
+                </p>
+                <h3 class="mb-2 text-xl font-semibold text-white transition-colors group-hover:text-emerald-200">
+                  {post.data.title}
+                </h3>
+                <p class="line-clamp-2 text-sm leading-relaxed text-slate-400">{post.data.excerpt}</p>
+                <p class="mt-4 text-xs text-slate-500">{formatDate(post.data.publishDate)}</p>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>

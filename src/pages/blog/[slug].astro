@@ -5,8 +5,14 @@ import Footer from "../../components/common/Footer.astro";
 import JsonLd from "../../components/seo/JsonLd.astro";
 import { getCollection, render } from "astro:content";
 import { formatDate, formatRelativeTime } from "../../utils/format";
+import { serviceBySlug } from "../../config/services";
+import { scheduleHref } from "../../config/site";
 
 const { slug } = Astro.params;
+
+if (slug === "transformacion-digital-2025") {
+  return Astro.redirect("/blog/transformacion-digital-2026", 301);
+}
 // Buscar post con getCollection para manejar IDs con o sin extensión .md
 const allPostsRaw = await getCollection("blog");
 const post = allPostsRaw.find(
@@ -23,18 +29,23 @@ const { data } = post;
 const canonical = `https://devint.cl/blog/${post.id.replace(/\.md$/, "")}`;
 const seoTitle = data.seo?.title ?? `${data.title} | Blog Devint`;
 const seoDescription = data.seo?.description ?? data.excerpt;
+const servicePage = serviceBySlug(data.service);
+const agenda = scheduleHref();
 
-// Artículos relacionados (misma categoría o etiquetas comunes)
-const allPosts = allPostsRaw;
-const relatedPosts = allPosts
-  .filter(
-    (p) =>
-      p.id !== post.id &&
-      (p.data.category === data.category ||
-        p.data.tags.some((t: string) => data.tags.includes(t))),
-  )
-  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
-  .slice(0, 3);
+const relatedPosts = allPostsRaw
+  .filter((p) => p.id !== post.id)
+  .map((p) => {
+    const sameCategory = p.data.category === data.category ? 2 : 0;
+    const sharedTags = p.data.tags.filter((tag: string) => data.tags.includes(tag)).length;
+    const sameService = data.service && p.data.service === data.service ? 3 : 0;
+    return { post: p, score: sameCategory + sharedTags + sameService };
+  })
+  .sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    return b.post.data.publishDate.getTime() - a.post.data.publishDate.getTime();
+  })
+  .slice(0, 3)
+  .map((item) => item.post);
 
 // JSON-LD: BlogPosting schema (para que Google muestre rich results)
 const articleSchema = {
@@ -357,6 +368,33 @@ const breadcrumbSchema = {
               </div>
             </div>
 
+            {
+              servicePage && (
+                <div class="mt-10 rounded-2xl border border-emerald-400/30 bg-slate-800/50 p-6">
+                  <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-emerald-300">
+                    Servicio relacionado
+                  </p>
+                  <a href={servicePage.href} class="text-lg font-semibold text-white hover:text-emerald-200">
+                    {servicePage.name}
+                  </a>
+                  <div class="mt-4 flex flex-wrap gap-3">
+                    <a
+                      href={servicePage.href}
+                      class="rounded-xl border border-emerald-400/40 px-4 py-2 text-sm font-semibold text-emerald-200 hover:border-emerald-300"
+                    >
+                      Ver el servicio
+                    </a>
+                    <a
+                      href="/contacto"
+                      class="rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-emerald-400"
+                    >
+                      Cotizar este servicio
+                    </a>
+                  </div>
+                </div>
+              )
+            }
+
             <!-- CTA principal al pie del artículo -->
             <div
               class="mt-12 rounded-3xl border border-emerald-400/30 bg-gradient-to-br from-emerald-500/15 to-cyan-500/10 p-8 text-center"
@@ -373,12 +411,20 @@ const breadcrumbSchema = {
                 Hacemos estimaciones gratuitas y sin compromiso. Te respondemos
                 en menos de 48 horas hábiles con un rango de precio realista.
               </p>
-              <a
-                href="/contacto"
-                class="inline-block rounded-xl bg-emerald-500 px-8 py-3 font-semibold text-slate-900 transition-colors hover:bg-emerald-400"
-              >
-                Cotizar gratis →
-              </a>
+              <div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <a
+                  href="/contacto"
+                  class="inline-block rounded-xl bg-emerald-500 px-8 py-3 font-semibold text-slate-900 transition-colors hover:bg-emerald-400"
+                >
+                  Cotizar gratis →
+                </a>
+                <a
+                  href={agenda}
+                  class="inline-block rounded-xl border border-emerald-400/40 px-8 py-3 font-semibold text-emerald-100 transition-colors hover:border-emerald-300"
+                >
+                  Agendar 20 minutos
+                </a>
+              </div>
             </div>
           </div>
 

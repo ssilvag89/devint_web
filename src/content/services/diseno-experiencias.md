@@ -21,9 +21,9 @@ pricing:
   note: "El presupuesto se define por número de flujos y productos involucrados."
 publishDate: 2024-05-10
 seo:
-  title: "Diseño UX/UI e identidad digital con Devint"
-  description: "Diseñamos experiencias centradas en el usuario, con design systems listos para desarrollo front-end."
-  keywords: "diseno ux, ui, design system"
+  title: "Diseño UX/UI para software y sitios en Chile | Devint"
+  description: "Diseño UX/UI en Chile para software y sitios: interfaces, identidad digital y prototipos listos para desarrollar."
+  keywords: "diseño UX UI Chile, diseño de experiencias, identidad digital, diseño de interfaces"
 ---
 
 Integramos a tu equipo para diseñar experiencias digitales consistentes y orientadas a resultados.

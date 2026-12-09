@@ -11,6 +11,7 @@ tags:
   - "Contratación"
 featured: false
 image: "/images/blog1.png"
+service: desarrollo-software
 publishDate: 2025-03-10
 readingTime: 9
 seo:

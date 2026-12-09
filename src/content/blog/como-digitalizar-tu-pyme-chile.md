@@ -1,5 +1,5 @@
 ---
-title: "Cómo digitalizar tu PYME en Chile: guía paso a paso 2025"
+title: "Cómo digitalizar tu PYME en Chile: guía paso a paso"
 description: "Guía práctica para digitalizar una pequeña o mediana empresa en Chile, desde el diagnóstico inicial hasta la implementación de herramientas digitales."
 excerpt: "Digitalizar tu PYME no significa comprar software caro. Significa eliminar los procesos manuales que frenan tu crecimiento. Esta guía te muestra cómo hacerlo paso a paso."
 author: "Equipo Devint"
@@ -11,11 +11,13 @@ tags:
   - "Automatización"
   - "Transformación digital"
 featured: false
-image: "/images/blog2.png"
+image: "/images/blog2.jpg"
 publishDate: 2025-02-18
+updatedDate: 2026-12-08
 readingTime: 11
+service: consultoria-tecnologica
 seo:
-  title: "Cómo Digitalizar tu PYME en Chile: Guía Completa 2025 | Devint"
+  title: "Cómo digitalizar tu PYME en Chile: guía paso a paso | Devint"
   description: "Guía paso a paso para digitalizar una PYME en Chile. Qué procesos priorizar, qué herramientas usar y cómo evitar los errores más comunes de la digitalización."
   keywords: "digitalizar PYME Chile, digitalización pequeña empresa Chile, automatización procesos PYME, transformación digital PYME, herramientas digitales empresas Chile"
 faqs:

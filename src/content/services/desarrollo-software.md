@@ -33,9 +33,9 @@ pricing:
 publishDate: 2024-01-15
 updatedDate: 2024-10-01
 seo:
-  title: "Desarrollo de Software a Medida en Chile"
-  description: "Creamos software escalable con Devint: equipos ágiles, CI/CD y soporte 24/7 para tu negocio."
-  keywords: "desarrollo de software, aplicaciones web, devops"
+  title: "Desarrollo de software a medida en Chile | Devint"
+  description: "Desarrollo de software a medida en Chile: sistemas de gestión, aplicaciones web y apps móviles, con entregas por etapas."
+  keywords: "desarrollo de software a medida Chile, software a medida, aplicaciones web Chile, sistemas empresariales"
 ---
 
 Creamos soluciones digitales que habilitan nuevas oportunidades comerciales y mejoran la experiencia de tus clientes.

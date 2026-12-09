@@ -20,9 +20,9 @@ pricing:
   note: "Evaluamos complejidad de sistemas y volumen de datos para entregar una propuesta cerrada."
 publishDate: 2024-02-10
 seo:
-  title: "Integraciones de Sistemas y Automatización Devint"
-  description: "Integra tus datos y automatiza procesos con especialistas Devint en integraciones y cloud."
-  keywords: "integraciones, automatización, API"
+  title: "Integración de sistemas y APIs en Chile | Devint"
+  description: "Integración de sistemas y APIs en Chile: conectamos ERP, CRM y aplicaciones para automatizar tareas repetitivas."
+  keywords: "integración de sistemas Chile, integración API, automatización de procesos, ERP CRM"
 ---
 
 Nuestras integraciones priorizan resiliencia, seguridad y observabilidad desde la primera línea de código.

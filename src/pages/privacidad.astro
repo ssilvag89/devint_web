@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/common/Header.astro";
+import Footer from "../components/common/Footer.astro";
+import { CONTACT_EMAIL, mailtoHref } from "../config/site";
+---
+
+<BaseLayout
+  title="Aviso de privacidad | Devint"
+  description="Qué datos pide Devint en el formulario de contacto, para qué los usa y cómo pedir acceso, rectificación o eliminación."
+  canonical="https://devint.cl/privacidad"
+>
+  <Header />
+
+  <main class="pt-28 pb-20">
+    <article class="container mx-auto max-w-3xl px-6">
+      <h1 class="mb-6 text-4xl font-bold text-white">Aviso de privacidad</h1>
+      <p class="mb-8 text-lg leading-relaxed text-slate-300">
+        Devint trata los datos que nos envías para responder una consulta comercial. Este aviso resume qué guardamos, quién los procesa y cómo ejercer tus derechos.
+      </p>
+
+      <div class="space-y-8 text-slate-300 leading-relaxed">
+        <section>
+          <h2 class="mb-3 text-2xl font-semibold text-white">Quién es responsable</h2>
+          <p>
+            Devint, con atención en Santiago y La Serena, Chile. Para cualquier solicitud sobre tus datos escribe a
+            <a class="text-emerald-300 hover:text-emerald-200" href={mailtoHref("Privacidad")}>{CONTACT_EMAIL}</a>.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-2xl font-semibold text-white">Qué datos pedimos</h2>
+          <p>En el formulario de contacto puedes enviarnos:</p>
+          <ul class="mt-3 list-disc space-y-1 pl-5">
+            <li>Nombre y, si lo indicas, empresa y teléfono.</li>
+            <li>Correo electrónico.</li>
+            <li>Servicio de interés y el mensaje del proyecto.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-2xl font-semibold text-white">Para qué los usamos</h2>
+          <p>
+            Solo para responder la consulta, preparar una estimación y coordinar una conversación. No vendemos esa información ni la usamos para otra finalidad.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-2xl font-semibold text-white">Quién los procesa</h2>
+          <p>
+            El formulario se envía a Formspree, que entrega el mensaje al correo de Devint. Google Analytics (identificador G-YLEKSPRT2V) mide visitas de forma agregada: páginas vistas y origen del tráfico. No lo usamos para identificar a quien escribe por el formulario.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-2xl font-semibold text-white">Cuánto tiempo los guardamos</h2>
+          <p>
+            Conservamos la conversación mientras dure la evaluación del proyecto y el tiempo necesario para obligaciones comerciales. Puedes pedir que la eliminemos antes.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-2xl font-semibold text-white">Tus derechos</h2>
+          <p>
+            Conforme a la Ley 19.628 sobre protección de la vida privada, puedes pedir acceso, rectificación, cancelación u oposición al uso de tus datos. Escríbenos a
+            <a class="text-emerald-300 hover:text-emerald-200" href={mailtoHref("Derechos sobre mis datos")}>{CONTACT_EMAIL}</a>
+            indicando el correo con el que nos contactaste.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>

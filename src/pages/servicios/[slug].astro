@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/common/Header.astro";
 import Footer from "../../components/common/Footer.astro";
 import ConsultoriaTecnologicaContent from "../../components/servicios/ConsultoriaTecnologicaContent.astro";
-import { getEntry } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import { formatDate } from "../../utils/format";
 
 const slug = Astro.params.slug ?? "";
@@ -20,7 +20,13 @@ if (!isConsultoriaLanding && !service) {
 const data = service?.data;
 const seoTitle = data?.seo?.title ?? `${data?.title} | Servicios Devint`;
 const seoDescription = data?.seo?.description ?? data?.shortDescription;
-const canonical = service ? `https://devint.cl/servicios/${service.slug}` : "";
+const canonical = `https://devint.cl/servicios/${slug}`;
+const relatedArticles = isConsultoriaLanding
+  ? []
+  : (await getCollection("blog"))
+      .filter((post) => post.data.service === slug)
+      .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
+      .slice(0, 3);
 ---
 
 {isConsultoriaLanding ? (
@@ -30,11 +36,8 @@ const canonical = service ? `https://devint.cl/servicios/${service.slug}` : "";
   title={seoTitle}
   description={seoDescription}
   image={data.image}
-  seo={{
-    canonical,
-    type: "product",
-    keywords: data.seo?.keywords,
-  }}
+  canonical={canonical}
+  keywords={data.seo?.keywords}
 >
   <Header />
 
@@ -137,7 +140,7 @@ const canonical = service ? `https://devint.cl/servicios/${service.slug}` : "";
                 </li>
                 <li class="flex gap-3">
                   <span class="mt-1 h-2 w-2 rounded-full bg-emerald-400"></span>
-                  <span>Soporte 24/7 y transferencia de conocimiento a tus equipos internos.</span>
+                  <span>Traspaso al equipo interno cuando la mejora ya está en operación.</span>
                 </li>
               </ul>
             </div>
@@ -145,6 +148,32 @@ const canonical = service ? `https://devint.cl/servicios/${service.slug}` : "";
         </div>
       </div>
     </section>
+
+    {
+      relatedArticles.length > 0 && (
+        <section class="pb-16">
+          <div class="container mx-auto px-6">
+            <h2 class="mb-6 text-2xl font-bold text-white">Guías relacionadas</h2>
+            <div class="grid gap-4 md:grid-cols-3">
+              {relatedArticles.map((article) => {
+                const articleSlug = article.id.replace(/\.md$/, "");
+                return (
+                  <a
+                    href={`/blog/${articleSlug}`}
+                    class="rounded-2xl border border-slate-700 bg-slate-900/50 p-5 transition-colors hover:border-emerald-400/40"
+                  >
+                    <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
+                      {article.data.category}
+                    </p>
+                    <h3 class="font-semibold text-white">{article.data.title}</h3>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )
+    }
 
     <section class="pb-20">
       <div class="container mx-auto px-6">

@@ -22,9 +22,9 @@ pricing:
   note: "Incluye monitoreo, alertas y soporte de guardia."
 publishDate: 2024-04-05
 seo:
-  title: "Servicios Cloud & DevOps Devint"
-  description: "Optimiza tu infraestructura con un partner experto en AWS y Azure, con soporte 24/7."
-  keywords: "devops, servicios cloud, aws azure"
+  title: "Servicios cloud y migración a la nube en Chile | Devint"
+  description: "Servicios cloud en Chile: migración, hosting, correo corporativo y administración en AWS y Azure."
+  keywords: "servicios cloud Chile, migración a la nube, AWS Azure Chile, hosting empresarial"
 ---
 
 Diseñamos plataformas cloud con foco en seguridad, rendimiento y control de costos.

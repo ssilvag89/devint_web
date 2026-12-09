@@ -10,7 +10,8 @@ tags:
   - "Cloud"
   - "Monitoreo"
 featured: false
-image: "/images/blog5.png"
+image: "/images/blog5.jpg"
+service: servicios-cloud
 publishDate: 2024-08-28
 readingTime: 7
 seo:

@@ -1,5 +1,7 @@
 ---
+import { scheduleHref } from "../../config/site";
 
+const agenda = scheduleHref();
 ---
 
 <section
@@ -147,21 +149,26 @@
                 clip-rule="evenodd"></path>
             </svg>
           </a>
+          <a
+            href={agenda}
+            class="border border-slate-600 text-white px-8 py-4 rounded-full font-semibold hover:border-emerald-400 hover:text-emerald-200 transition-all duration-300 text-center"
+          >
+            Agendar 20 minutos
+          </a>
         </div>
 
-        <!-- Indicadores de confianza -->
         <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-700/50">
           <div class="text-center">
-            <div class="text-2xl font-bold text-emerald-400 mb-1">+100</div>
-            <div class="text-sm text-slate-400">Proyectos Exitosos</div>
+            <div class="text-sm font-semibold text-white mb-1">Santiago y La Serena</div>
+            <div class="text-sm text-slate-400">Presencial y remoto</div>
           </div>
           <div class="text-center">
-            <div class="text-2xl font-bold text-emerald-400 mb-1">24/7</div>
-            <div class="text-sm text-slate-400">Soporte Técnico</div>
+            <div class="text-sm font-semibold text-white mb-1">Respuesta en 24 h</div>
+            <div class="text-sm text-slate-400">Días hábiles</div>
           </div>
           <div class="text-center">
-            <div class="text-2xl font-bold text-emerald-400 mb-1">14+</div>
-            <div class="text-sm text-slate-400">Años Experiencia</div>
+            <div class="text-sm font-semibold text-white mb-1">Software a medida</div>
+            <div class="text-sm text-slate-400">El código queda contigo</div>
           </div>
         </div>
       </div>

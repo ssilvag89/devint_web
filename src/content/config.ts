@@ -55,6 +55,7 @@ const blog = defineCollection({
     publishDate: z.date(),
     updatedDate: z.date().optional(),
     readingTime: z.number().optional(),
+    service: z.string().optional(),
     seo: z
       .object({
         title: z.string().optional(),

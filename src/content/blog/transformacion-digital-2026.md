@@ -1,7 +1,7 @@
 ---
-title: "Transformación digital 2025: cómo priorizar iniciativas con impacto real"
+title: "Transformación digital: cómo priorizar iniciativas con impacto real"
 description: "Tres principios para ordenar tu roadmap digital y asegurar entregas de valor en menos de 90 días."
-excerpt: "Roadmaps modulares, métricas de negocio y equipos empoderados: las bases para proyectos TI exitosos en 2025 y más allá."
+excerpt: "Roadmaps modulares, métricas de negocio y equipos empoderados: las bases para proyectos TI con impacto medible."
 author: "Equipo Devint"
 category: "Estrategia"
 tags:
@@ -9,14 +9,15 @@ tags:
   - "Estrategia"
   - "Agilidad"
   - "PYME"
-featured: true
-image: "/images/blog4.png"
+featured: false
+image: "/images/blog4.jpg"
 publishDate: 2024-09-12
-updatedDate: 2025-01-15
+updatedDate: 2026-12-08
 readingTime: 8
+service: consultoria-tecnologica
 seo:
-  title: "Transformación Digital 2025: Cómo Priorizar Iniciativas con Impacto | Devint"
-  description: "Guía práctica para empresas chilenas que quieren iniciar o acelerar su transformación digital con resultados medibles en menos de 90 días."
+  title: "Transformación digital: cómo priorizar iniciativas con impacto | Devint"
+  description: "Guía para empresas chilenas que quieren ordenar su transformación digital y ver resultados medibles en ciclos de 90 días."
   keywords: "transformacion digital Chile, roadmap digital empresas, digitalización PYME, proyectos TI Chile, consultoría tecnológica"
 faqs:
   - question: "¿Cuánto cuesta un proyecto de transformación digital para una empresa mediana en Chile?"
@@ -96,7 +97,7 @@ El proceso con mayor impacto y menor dificultad de digitalización es tu punto d
 
 ## Principio 2: Ciclos de 90 días con valor demostrable
 
-El modelo tradicional de proyectos TI —análisis extenso, desarrollo largo, implementación big-bang— genera riesgo. En 2025, la velocidad de cambio tecnológico hace que cualquier proyecto de más de 6 meses nazca con fecha de vencimiento.
+El modelo tradicional de proyectos TI —análisis extenso, desarrollo largo, implementación big-bang— genera riesgo. La velocidad de cambio tecnológico hace que cualquier proyecto de más de 6 meses nazca con fecha de vencimiento.
 
 Recomendamos estructurar la transformación en **ciclos de 90 días** con los siguientes hitos:
 
@@ -150,9 +151,9 @@ En cada proyecto de transformación digital, estos roles deben estar cubiertos:
 
 Sin un Product Owner comprometido del lado del cliente, la transformación digital se convierte en un proyecto de IT sin norte de negocio.
 
-## El rol de la inteligencia artificial en la transformación digital 2025
+## El rol de la inteligencia artificial en la transformación digital
 
-Sería imposible hablar de transformación digital en 2025 sin mencionar la IA. Pero aquí también aplica el principio 1: no todas las empresas necesitan IA en esta etapa.
+Sería imposible hablar de transformación digital sin mencionar la IA. Pero aquí también aplica el principio 1: no todas las empresas necesitan IA en esta etapa.
 
 La IA tiene sentido cuando:
 
@@ -160,7 +161,7 @@ La IA tiene sentido cuando:
 - El proceso a mejorar tiene suficiente volumen para que la automatización genere retorno.
 - El equipo puede mantener y mejorar el modelo en el tiempo.
 
-Para la mayoría de las PYME chilenas, la prioridad en 2025 sigue siendo **digitalizar los procesos básicos** antes de incorporar IA. No tiene sentido usar machine learning para optimizar un proceso que todavía se gestiona en planillas Excel.
+Para la mayoría de las PYME chilenas, la prioridad sigue siendo **digitalizar los procesos básicos** antes de incorporar IA. No tiene sentido usar machine learning para optimizar un proceso que todavía se gestiona en planillas Excel. Si ese es el caso, parte por [automatizar el proceso](/blog/automatizacion-de-procesos-pymes-chile) o por [IA aplicada con un objetivo concreto](/blog/ia-aplicada-pymes-chile).
 
 ## ¿Por dónde empezar?
 
@@ -176,4 +177,4 @@ No es magia. Es disciplina, foco y velocidad de aprendizaje.
 
 ---
 
-En Devint acompañamos a empresas chilenas en cada etapa de este proceso. Desde el diagnóstico inicial hasta la implementación y la medición de resultados. Si quieres explorar cómo podría verse tu transformación digital, [agenda una reunión sin costo](/contacto) con nuestro equipo.
+En Devint acompañamos a empresas chilenas en cada etapa de este proceso, desde el diagnóstico hasta la implementación. El servicio de [consultoría tecnológica](/servicios/consultoria-tecnologica) es ese acompañamiento. Si quieres ver cómo se vería en tu empresa, [agenda una reunión](/contacto).

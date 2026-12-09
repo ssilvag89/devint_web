@@ -23,6 +23,7 @@ export function formatDate(
     year: "numeric",
     month: "long",
     day: "numeric",
+    timeZone: "UTC",
   };
 
   return new Intl.DateTimeFormat("es-CL", options || defaultOptions).format(
